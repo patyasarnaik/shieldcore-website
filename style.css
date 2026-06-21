@@ -28,53 +28,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ── TOP BAR ── */
-.topbar {
-  background: var(--electric);
-  text-align: center;
-  padding: 9px 20px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-}
-.topbar a { color: #fff; text-decoration: none; }
-.topbar span { opacity: 0.85; }
-
-/* ── NAV ── */
-nav {
-  position: sticky; top: 0; z-index: 999;
-  background: rgba(11,20,55,0.96);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-  padding: 0 40px;
-  display: flex; align-items: center; justify-content: space-between;
-  height: 70px;
-}
-.nav-logo {
-  display: flex; align-items: center; gap: 10px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 20px; font-weight: 700;
-  text-decoration: none; color: var(--white);
-}
-.nav-logo .shield-icon {
-  width: 36px; height: 36px;
-  background: linear-gradient(135deg, var(--electric), var(--cyan));
-  border-radius: 9px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-}
-.nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
-.nav-links a { color: #CBD5E1; text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
-.nav-links a:hover { color: var(--white); }
-.nav-cta {
-  background: var(--electric);
-  color: #fff; border: none; padding: 10px 22px;
-  border-radius: 8px; font-size: 14px; font-weight: 600;
-  cursor: pointer; transition: background .2s; text-decoration: none;
-}
-.nav-cta:hover { background: #1d4ed8; }
-.nav-phone { color: var(--cyan); font-weight: 700; font-size: 15px; text-decoration: none; }
-
 /* ── HERO ── */
 .hero {
   position: relative; overflow: hidden;
@@ -130,7 +83,7 @@ nav {
   display: flex; justify-content: center; align-items: center;
 }
 .shield-panel {
-  width: 340px; height: 380px; position: relative;
+  width: 340px; height: 450px; position: relative;
 }
 .shield-bg {
   width: 100%; height: 100%;
@@ -433,4 +386,90 @@ footer {
   .stats-grid, .steps-grid, .brands-cards { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .sticky-bar { flex-direction: column; gap: 6px; text-align: center; }
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 999;
+  background: rgba(11,20,55,0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px; font-weight: 700;
+  text-decoration: none; color: var(--white);
+}
+.nav-logo .shield-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--electric), var(--cyan));
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+.nav-links a { color: #CBD5E1; text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--electric);
+  color: #fff; border: none; padding: 10px 22px;
+  border-radius: 8px; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: background .2s; text-decoration: none;
+}
+.nav-cta:hover { background: #1d4ed8; }
+.nav-phone {
+  color: var(--cyan); font-weight: 700; font-size: 15px; text-decoration: none;
+  transition: color .2s;
+}
+.nav-phone:hover { color: var(--white); }
+
+/* ── FLOATING PHONE BUTTON ── */
+.floating-phone-btn {
+  position: fixed;
+  bottom: 10px; /* Positions it nicely above your existing bottom sticky bar */
+  right: 10px;
+  z-index: 1000; /* Ensures it sits on top of everything else */
+  background-color: #2563EB; /* Vibrant blue matching your image */
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: 50px; /* Makes it a pill shape */
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.floating-phone-btn:hover {
+  background-color: #1d4ed8; /* Slightly darker blue on hover */
+  transform: scale(1.05); /* Soft pop effect when hovered */
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 500px) {
+  .floating-phone-btn {
+    bottom: 110px; /* Push it up a bit more on mobile so it doesn't block the stacked sticky bar text */
+    padding: 20px 22px;
+    font-size: 14px;
+  }
+}
+/* Fix the top navigation phone text color */
+.nav-phone-button {
+  color: var(--cyan) !important; /* Forces it to use your bright cyan variable */
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.nav-phone-button:hover {
+  color: var(--white) !important; /* Turns white when hovered */
 }
