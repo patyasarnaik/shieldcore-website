@@ -11,13 +11,3 @@ document.querySelectorAll('.faq-q').forEach(btn => {
     if (!isOpen) item.classList.add('open');
   });
 });
-
-// Contextual Sticky CTA Bar Visibility logic
-let lastY = 0;
-const stickyBar = document.querySelector('.sticky-bar');
-window.addEventListener('scroll', () => {
-  const y = window.scrollY;
-  stickyBar.style.transform = y < 100 ? 'translateY(100%)' : 'translateY(0)';
-  stickyBar.style.transition = 'transform 0.3s';
-  lastY = y;
-});
